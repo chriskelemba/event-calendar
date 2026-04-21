@@ -72,4 +72,21 @@ final class CalendarInviteTest extends TestCase
         self::assertStringContainsString('calendar.google.com', $invite->googleLink($event));
         self::assertStringContainsString('BEGIN:VCALENDAR', $invite->ics($event));
     }
+
+    public function test_invite_can_be_created_directly_from_strings(): void
+    {
+        $invite = CalendarInvite::fromStrings(
+            'Friday Class',
+            '2026-04-24 09:00:00',
+            '2026-04-24 11:00:00',
+            'Live online classroom session',
+            'Zoom',
+            'Africa/Nairobi'
+        );
+
+        self::assertSame('Friday Class', $invite->event()->title());
+        self::assertStringContainsString('calendar.google.com', $invite->googleLink());
+        self::assertStringContainsString('BEGIN:VCALENDAR', $invite->ics());
+        self::assertSame('friday-class.ics', $invite->icsFilename());
+    }
 }

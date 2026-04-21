@@ -28,10 +28,9 @@ composer test
 
 require __DIR__ . '/vendor/autoload.php';
 
-use ChrisKelemba\EventCalendar\CalendarEvent;
 use ChrisKelemba\EventCalendar\CalendarInvite;
 
-$event = CalendarEvent::fromStrings(
+$invite = CalendarInvite::fromStrings(
     title: 'Project Kickoff',
     startAt: '2026-04-25 09:00:00',
     endAt: '2026-04-25 10:00:00',
@@ -40,10 +39,8 @@ $event = CalendarEvent::fromStrings(
     timezone: 'Africa/Nairobi',
 );
 
-$invite = new CalendarInvite();
-
-$googleLink = $invite->googleLink($event);
-$icsContent = $invite->ics($event);
+$googleLink = $invite->googleLink();
+$icsContent = $invite->ics();
 
 file_put_contents(__DIR__ . '/kickoff.ics', $icsContent);
 echo $googleLink;
@@ -76,7 +73,7 @@ echo $ics;
 
 ## Laravel / Yii / other frameworks
 
-Create the `CalendarEvent` from your request, DTO, model, or form object, then:
+Create the invite directly from request, DTO, model, or form data:
 
 - use `GoogleCalendarLinkGenerator` if you only need a redirect URL
 - use `IcsGenerator` if you want to attach or download an `.ics` file
@@ -85,10 +82,9 @@ Create the `CalendarEvent` from your request, DTO, model, or form object, then:
 Example flow:
 
 ```php
-use ChrisKelemba\EventCalendar\CalendarEvent;
 use ChrisKelemba\EventCalendar\CalendarInvite;
 
-$event = CalendarEvent::fromStrings(
+$invite = CalendarInvite::fromStrings(
     $data['title'],
     $data['start_at'],
     $data['end_at'],
@@ -97,10 +93,8 @@ $event = CalendarEvent::fromStrings(
     $data['timezone'] ?? 'UTC',
 );
 
-$invite = new CalendarInvite();
-
-$googleLink = $invite->googleLink($event);
-$icsContent = $invite->ics($event);
+$googleLink = $invite->googleLink();
+$icsContent = $invite->ics();
 ```
 
 ## Package structure
@@ -108,4 +102,4 @@ $icsContent = $invite->ics($event);
 - `CalendarEvent`: immutable event data object with validation
 - `GoogleCalendarLinkGenerator`: builds Google Calendar template URLs
 - `IcsGenerator`: creates RFC-5545 style calendar content
-- `CalendarInvite`: tiny convenience wrapper for both outputs
+- `CalendarInvite`: tiny convenience wrapper that can build the event and generate both outputs
