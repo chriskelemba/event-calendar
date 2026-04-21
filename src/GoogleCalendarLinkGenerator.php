@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Stl\EventCalendar;
+namespace ChrisKelemba\EventCalendar;
 
 use DateTimeImmutable;
 use DateTimeZone;

@@ -10,7 +10,7 @@ The package has no Laravel, Yii, Symfony, or framework dependency, so it can be 
 ## Installation
 
 ```bash
-composer require stl/event-calendar
+composer require chriskelemba/event-calendar
 ```
 
 If you are developing it locally first:
@@ -28,8 +28,8 @@ composer test
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Stl\EventCalendar\CalendarEvent;
-use Stl\EventCalendar\CalendarInvite;
+use ChrisKelemba\EventCalendar\CalendarEvent;
+use ChrisKelemba\EventCalendar\CalendarInvite;
 
 $event = CalendarEvent::fromStrings(
     title: 'Project Kickoff',
@@ -54,8 +54,8 @@ echo $googleLink;
 ```php
 <?php
 
-use Stl\EventCalendar\CalendarEvent;
-use Stl\EventCalendar\IcsGenerator;
+use ChrisKelemba\EventCalendar\CalendarEvent;
+use ChrisKelemba\EventCalendar\IcsGenerator;
 
 $event = CalendarEvent::fromStrings(
     'Board Meeting',
@@ -85,8 +85,8 @@ Create the `CalendarEvent` from your request, DTO, model, or form object, then:
 Example flow:
 
 ```php
-use Stl\EventCalendar\CalendarEvent;
-use Stl\EventCalendar\CalendarInvite;
+use ChrisKelemba\EventCalendar\CalendarEvent;
+use ChrisKelemba\EventCalendar\CalendarInvite;
 
 $event = CalendarEvent::fromStrings(
     $data['title'],

@@ -1,5 +1,5 @@
 {
-    "name": "stl/event-calendar",
+    "name": "chriskelemba/event-calendar",
     "description": "Pure PHP calendar event helpers for Google Calendar links and ICS invites.",
     "type": "library",
     "license": "MIT",
@@ -11,12 +11,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Stl\\EventCalendar\\": "src/"
+            "ChrisKelemba\\EventCalendar\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Stl\\EventCalendar\\Tests\\": "tests/"
+            "ChrisKelemba\\EventCalendar\\Tests\\": "tests/"
         }
     },
     "scripts": {

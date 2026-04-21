@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Stl\EventCalendar\Tests;
+namespace ChrisKelemba\EventCalendar\Tests;
 
-use Stl\EventCalendar\CalendarEvent;
-use Stl\EventCalendar\CalendarInvite;
-use Stl\EventCalendar\GoogleCalendarLinkGenerator;
-use Stl\EventCalendar\IcsGenerator;
+use ChrisKelemba\EventCalendar\CalendarEvent;
+use ChrisKelemba\EventCalendar\CalendarInvite;
+use ChrisKelemba\EventCalendar\GoogleCalendarLinkGenerator;
+use ChrisKelemba\EventCalendar\IcsGenerator;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
